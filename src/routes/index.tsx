@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-rou
 import { MainLayout } from "../components/layout/MainLayout";
 import { LandingPage } from "../features/landing/LandingPage";
 import { TermsOfUsePage } from "../features/legal/TermsOfUsePage";
+import { PrivacyPolicyPage } from "../features/legal/PrivacyPolicyPage";
 
 const ProtectedLayout = () => {
   const isAuthenticated = true;
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
       {
         path: "/termos-de-uso",
         element: <TermsOfUsePage />,
+      },
+      {
+        path: "/politica-de-privacidade",
+        element: <PrivacyPolicyPage />,
       },
     ],
   },

@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Footer } from "../../components/layout/Footer";
 
 export const TermsOfUsePage = () => {
@@ -99,9 +100,9 @@ export const TermsOfUsePage = () => {
                 <p>Os dados de saúde são tratados como dados sensíveis e recebem proteção adicional, incluindo criptografia em trânsito e em repouso, controle de acesso baseado em funções e auditoria de acessos.</p>
                 <p>
                   Para mais detalhes sobre como tratamos seus dados, consulte nossa{" "}
-                  <a href="/politica-de-privacidade" className="text-primary hover:underline">
+                  <Link to="/politica-de-privacidade" className="text-primary hover:underline">
                     Política de Privacidade
-                  </a>
+                  </Link>
                   .
                 </p>
               </div>

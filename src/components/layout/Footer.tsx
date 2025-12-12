@@ -74,7 +74,7 @@ export const Footer = () => {
               <Link to="/termos-de-uso" className="text-gray-400 hover:text-primary transition-colors">
                 Termos de uso
               </Link>
-              <Link to="#" className="text-gray-400 hover:text-primary transition-colors">
+              <Link to="/politica-de-privacidade" className="text-gray-400 hover:text-primary transition-colors">
                 Política de Privacidade
               </Link>
             </div>
