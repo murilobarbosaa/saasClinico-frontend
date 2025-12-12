@@ -12,8 +12,8 @@
   --color-primary: #009688;
   --color-primary-hover: #00796b;
   --color-primary-light: #4db6ac;
-  
-  --color-text-primary: #000000;
+
+  --color-text-primary: #45576d;
   --color-text-secondary: #374151;
 
   --color-background: #ffffff;
@@ -27,7 +27,12 @@
   body {
     @apply bg-background text-text-primary antialiased font-sans;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-light; 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-light;
   }
 }

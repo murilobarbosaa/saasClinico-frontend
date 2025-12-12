@@ -3,6 +3,7 @@ import { MainLayout } from "../components/layout/MainLayout";
 import { LandingPage } from "../features/landing/LandingPage";
 import { TermsOfUsePage } from "../features/legal/TermsOfUsePage";
 import { PrivacyPolicyPage } from "../features/legal/PrivacyPolicyPage";
+import { LoginPage } from "../features/auth/LoginPage";
 
 const ProtectedLayout = () => {
   const isAuthenticated = true;
@@ -54,7 +55,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "login",
-        element: <div className="p-8">Login Page</div>,
+        element: <LoginPage />,
       },
     ],
   },
