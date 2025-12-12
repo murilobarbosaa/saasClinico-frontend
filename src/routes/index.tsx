@@ -4,6 +4,7 @@ import { LandingPage } from "../features/landing/LandingPage";
 import { TermsOfUsePage } from "../features/legal/TermsOfUsePage";
 import { PrivacyPolicyPage } from "../features/legal/PrivacyPolicyPage";
 import { LoginPage } from "../features/auth/LoginPage";
+import { ForgotPasswordPage } from "../features/auth/ForgotPasswordPage";
 
 const ProtectedLayout = () => {
   const isAuthenticated = true;
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
       {
         path: "login",
         element: <LoginPage />,
+      },
+      {
+        path: "forgot-password",
+        element: <ForgotPasswordPage />,
       },
     ],
   },
