@@ -71,7 +71,7 @@ export const Footer = () => {
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
             <p className="text-gray-400 text-sm">© 2025 SaaSClínico - Todos os direitos reservados</p>
             <div className="flex gap-6 text-sm">
-              <Link to="#" className="text-gray-400 hover:text-primary transition-colors">
+              <Link to="/termos-de-uso" className="text-gray-400 hover:text-primary transition-colors">
                 Termos de uso
               </Link>
               <Link to="#" className="text-gray-400 hover:text-primary transition-colors">

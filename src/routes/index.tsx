@@ -1,12 +1,13 @@
-import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom';
-import { MainLayout } from '../components/layout/MainLayout';
-import { LandingPage } from '../features/landing/LandingPage';
+import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
+import { MainLayout } from "../components/layout/MainLayout";
+import { LandingPage } from "../features/landing/LandingPage";
+import { TermsOfUsePage } from "../features/legal/TermsOfUsePage";
 
 const ProtectedLayout = () => {
   const isAuthenticated = true;
 
   if (!isAuthenticated) {
-     return <Navigate to="/auth/login" replace />;
+    return <Navigate to="/auth/login" replace />;
   }
 
   return (
@@ -20,33 +21,37 @@ const ProtectedLayout = () => {
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <MainLayout />,
     children: [
       {
-        path: '/',
+        path: "/",
         element: <LandingPage />,
+      },
+      {
+        path: "/termos-de-uso",
+        element: <TermsOfUsePage />,
       },
     ],
   },
   {
-    path: '/app',
+    path: "/app",
     element: <ProtectedLayout />,
     children: [
       {
-        path: 'dashboard',
+        path: "dashboard",
         element: <div className="p-8 bg-white rounded-lg shadow-md text-primary font-bold text-2xl">Dashboard (Protected)</div>,
       },
     ],
   },
   {
-    path: '/auth',
+    path: "/auth",
     children: [
-        {
-            path: 'login',
-            element: <div className="p-8">Login Page</div>
-        }
-    ]
+      {
+        path: "login",
+        element: <div className="p-8">Login Page</div>,
+      },
+    ],
   },
 ]);
 
