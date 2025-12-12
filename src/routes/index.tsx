@@ -1,23 +1,16 @@
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
-
-const PublicLayout = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Outlet />
-    </div>
-  );
-};
+import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom';
+import { MainLayout } from '../components/layout/MainLayout';
+import { LandingPage } from '../features/landing/LandingPage';
 
 const ProtectedLayout = () => {
-  // TODO: integrate with useAuth hook
   const isAuthenticated = true;
 
   if (!isAuthenticated) {
-    return <div>Redirecting to login...</div>;
+     return <Navigate to="/auth/login" replace />;
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="min-h-screen bg-gray-50">
       <main className="container mx-auto p-4">
         <Outlet />
       </main>
@@ -27,24 +20,33 @@ const ProtectedLayout = () => {
 
 export const router = createBrowserRouter([
   {
-    path: "/",
-    element: <ProtectedLayout />,
+    path: '/',
+    element: <MainLayout />,
     children: [
       {
-        path: "/",
-        element: <div className="p-8 bg-white rounded-lg shadow-md text-primary font-bold text-2xl">Home Page (Protected)</div>,
+        path: '/',
+        element: <LandingPage />,
       },
     ],
   },
   {
-    path: "/auth",
-    element: <PublicLayout />,
+    path: '/app',
+    element: <ProtectedLayout />,
     children: [
       {
-        path: "login",
-        element: <div className="p-8">Login Page</div>,
+        path: 'dashboard',
+        element: <div className="p-8 bg-white rounded-lg shadow-md text-primary font-bold text-2xl">Dashboard (Protected)</div>,
       },
     ],
+  },
+  {
+    path: '/auth',
+    children: [
+        {
+            path: 'login',
+            element: <div className="p-8">Login Page</div>
+        }
+    ]
   },
 ]);
 
